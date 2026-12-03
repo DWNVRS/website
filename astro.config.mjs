@@ -5,7 +5,7 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
   output: 'server',
   adapter: vercel(),
-  site: 'https://dwnvrs-website.vercel.app',
+  site: 'https://dwnvrsorg.vercel.app',
   security: {
     checkOrigin: true,
   },

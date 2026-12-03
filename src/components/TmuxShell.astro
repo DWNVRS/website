@@ -21,7 +21,7 @@ const { title, description, activeWindow, canonicalPath } = Astro.props;
 const envSiteUrl =
   (import.meta.env as Record<string, string | undefined>).PUBLIC_SITE_URL ||
   (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.PUBLIC_SITE_URL;
-const siteBase = (envSiteUrl || Astro.site?.toString() || 'https://dwnvrs-website.vercel.app').replace(/\/$/, '');
+const siteBase = (envSiteUrl || Astro.site?.toString() || 'https://dwnvrsorg.vercel.app').replace(/\/$/, '');
 const canonicalUrl = `${siteBase}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
 const fullTitle = `${title} - ${ORG_CONFIG.name}`;
 ---

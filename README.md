@@ -25,7 +25,7 @@ Salin `.env.example` menjadi `.env` jika ingin mengustomisasi target organisasi 
 ```env
 GITHUB_ORG=DWNVRS
 GITHUB_TOKEN=
-PUBLIC_SITE_URL=https://dwnvrs-website.vercel.app
+PUBLIC_SITE_URL=https://dwnvrsorg.vercel.app
 ```
 
 ## Verifikasi & Deploy Vercel

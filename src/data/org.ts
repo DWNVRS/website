@@ -155,7 +155,7 @@ export const ECOSYSTEM_REPOS: OrgRepo[] = [
     fullName: 'DWNVRS/website',
     description: 'Workspace terminal tmux untuk portal organisasi GitHub DWNVRS (DAWNVERSE) dengan Astro SSR, Pure CSS, dan 6 tema WCAG-AA.',
     htmlUrl: 'https://github.com/DWNVRS/website',
-    homepageUrl: 'https://dwnvrs-website.vercel.app',
+    homepageUrl: 'https://dwnvrsorg.vercel.app',
     language: 'Astro / Pure CSS',
     stargazersCount: 0,
     forksCount: 0,
