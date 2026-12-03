@@ -182,7 +182,7 @@ function mapRepo(item: GitHubRepoPayload, scope: OrgRepo['scope']): OrgRepo {
   return {
     name: item.name,
     fullName: item.full_name,
-    description: item.description || 'Belum ada deskripsi repositori.',
+    description: item.description || 'No repository description provided.',
     htmlUrl: item.html_url,
     homepageUrl: item.homepage && item.homepage.trim() ? item.homepage.trim() : null,
     language: item.language || 'Text',
@@ -238,7 +238,7 @@ export async function getOrgRepos(opts?: { bypassCache?: boolean }): Promise<Org
       ecosystemRepos: ECOSYSTEM_REPOS,
       source: 'curated',
       fetchedAt: now,
-      error: err instanceof Error ? err.message : 'Gagal menghubungi GitHub API.',
+      error: err instanceof Error ? err.message : 'Failed to reach the GitHub API.',
     };
   }
 }
@@ -464,7 +464,7 @@ export async function getCommunityDoc(
     return {
       title: kind,
       html: renderSafeMarkdown(DEFAULT_DOCS[kind]),
-      repoPath: `${org}/.github (kurasi lokal)`,
+      repoPath: `${org}/.github (local fallback)`,
       source: 'curated',
       fetchedAt: now,
     };

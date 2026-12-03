@@ -8,16 +8,16 @@ const categories = ['all', 'web', 'systems', 'design'] as const;
 
 <TmuxShell
   title="Showcase"
-  description="Katalog sistem desain, workspace terminal, dan produk DAWNVERSE / DWNVRS."
+  description="Catalog of design systems, terminal workspaces, and projects from DAWNVERSE / DWNVRS."
   activeWindow={4}
   canonicalPath="/showcase"
 >
   <section aria-labelledby="showcase-heading" class="showcase-page">
     <p class="tmux-prompt">guest@dwnvrs:~$ ls -la ~/showcase</p>
-    <h1 id="showcase-heading" class="sr-only">Showcase Proyek dan Sistem Desain DWNVRS</h1>
+    <h1 id="showcase-heading" class="sr-only">DWNVRS Projects and Design Systems Showcase</h1>
 
-    <div class="showcase-toolbar" role="region" aria-label="Filter kategori showcase">
-      <div role="group" aria-label="Kategori karya DWNVRS" class="members-sort-group">
+    <div class="showcase-toolbar" role="region" aria-label="Filter showcase categories">
+      <div role="group" aria-label="DWNVRS project categories" class="members-sort-group">
         <span class="tmux-muted">grep:</span>
         {categories.map((cat) => (
           <button
@@ -36,9 +36,9 @@ const categories = ['all', 'web', 'systems', 'design'] as const;
     </div>
 
     <div class="repo-state-box" data-showcase-empty hidden>
-      <p class="tmux-warn">Belum ada item showcase pada kategori ini.</p>
+      <p class="tmux-warn">No showcase items in this category yet.</p>
       <div>
-        <button type="button" class="tmux-vkey" data-showcase-reset>Tampilkan semua</button>
+        <button type="button" class="tmux-vkey" data-showcase-reset>Show all</button>
       </div>
     </div>
 
@@ -49,7 +49,7 @@ const categories = ['all', 'web', 'systems', 'design'] as const;
             type="button"
             class="showcase-btn"
             data-open-lightbox={idx}
-            aria-label={`Buka pratinjau detail: ${item.title}`}
+            aria-label={`Open detail preview: ${item.title}`}
           >
             <div class="showcase-frame">
               <ShowcaseDiagram diagramId={item.diagramId} title={item.title} />
@@ -69,10 +69,10 @@ const categories = ['all', 'web', 'systems', 'design'] as const;
 
     <dialog id="showcase-lightbox" closedby="any" aria-labelledby="lightbox-title">
       <div class="tmux-dialog-head">
-        <h1 id="lightbox-title" class="tmux-dialog-title" data-lb-title>Pratinjau Showcase</h1>
+        <h1 id="lightbox-title" class="tmux-dialog-title" data-lb-title>Showcase Preview</h1>
         <form method="dialog">
-          <button type="submit" class="tmux-vkey" autofocus aria-label="Tutup pratinjau showcase">
-            Tutup [Esc]
+          <button type="submit" class="tmux-vkey" autofocus aria-label="Close showcase preview">
+            Close [Esc]
           </button>
         </form>
       </div>
@@ -85,11 +85,11 @@ const categories = ['all', 'web', 'systems', 'design'] as const;
 
       <div class="showcase-lightbox-meta">
         <div class="members-sort-group">
-          <button type="button" class="tmux-vkey" data-lb-prev aria-label="Item sebelumnya">
-            &lt; Sebelumnya
+          <button type="button" class="tmux-vkey" data-lb-prev aria-label="Previous item">
+            &lt; Previous
           </button>
-          <button type="button" class="tmux-vkey" data-lb-next aria-label="Item berikutnya">
-            Berikutnya &gt;
+          <button type="button" class="tmux-vkey" data-lb-next aria-label="Next item">
+            Next &gt;
           </button>
         </div>
 
@@ -101,7 +101,7 @@ const categories = ['all', 'web', 'systems', 'design'] as const;
           data-lb-link
           hidden
         >
-          Buka tautan
+          Open link
         </a>
       </div>
     </dialog>
@@ -206,7 +206,7 @@ const categories = ['all', 'web', 'systems', 'design'] as const;
     if (lbLink) {
       if (item.url) {
         lbLink.href = item.url;
-        lbLink.textContent = item.urlLabel || 'Buka tautan';
+        lbLink.textContent = item.urlLabel || 'Open link';
         lbLink.hidden = false;
       } else {
         lbLink.hidden = true;

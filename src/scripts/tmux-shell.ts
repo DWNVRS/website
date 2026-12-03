@@ -113,7 +113,7 @@ function initTmuxShell(): void {
     });
 
     if (announce) {
-      showNotice(`Tema aktif: ${meta.label}`);
+      showNotice(`Active theme: ${meta.label}`);
     }
   }
 
@@ -138,7 +138,7 @@ function initTmuxShell(): void {
       localStorage.setItem('dwnvrs.crt', enabled ? '1' : '0');
     } catch {}
     syncCrtUi();
-    showNotice(`CRT scanlines ${enabled ? 'aktif' : 'nonaktif'}.`);
+    showNotice(`CRT scanlines ${enabled ? 'enabled' : 'disabled'}.`);
   }
 
   function setPrefixArmed(next: boolean): void {
@@ -173,7 +173,7 @@ function initTmuxShell(): void {
     const body = secondaryPane.querySelector<HTMLElement>('[data-secondary-body]');
     if (!body) return;
 
-    body.innerHTML = `<p class="tmux-muted" role="status">Memuat ${escapeHtmlText(routePath)}...</p>`;
+    body.innerHTML = `<p class="tmux-muted" role="status">Loading ${escapeHtmlText(routePath)}...</p>`;
     try {
       const res = await fetch(routePath, { headers: { Accept: 'text/html' } });
       if (!res.ok) {
@@ -183,13 +183,13 @@ function initTmuxShell(): void {
       const parsed = new DOMParser().parseFromString(html, 'text/html');
       const incoming = parsed.querySelector('.tmux-pane-content');
       if (!incoming) {
-        throw new Error('Konten pane tidak ditemukan.');
+        throw new Error('Pane content not found.');
       }
       body.innerHTML = '';
       body.appendChild(incoming.cloneNode(true));
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Gagal memuat pane.';
-      body.innerHTML = `<div class="repo-state-box repo-state-box--error"><p class="tmux-danger">Gagal memuat ${escapeHtmlText(routePath)}: ${escapeHtmlText(msg)}</p><p><a href="${escapeHtmlText(routePath)}" class="tmux-vkey">Buka langsung</a></p></div>`;
+      const msg = err instanceof Error ? err.message : 'Failed to load pane.';
+      body.innerHTML = `<div class="repo-state-box repo-state-box--error"><p class="tmux-danger">Failed to load ${escapeHtmlText(routePath)}: ${escapeHtmlText(msg)}</p><p><a href="${escapeHtmlText(routePath)}" class="tmux-vkey">Open directly</a></p></div>`;
     }
   }
 
@@ -199,7 +199,7 @@ function initTmuxShell(): void {
 
     if (secondaryPane) {
       setActivePane(1);
-      showNotice(`Split diubah ke ${direction === 'lr' ? 'kiri-kanan' : 'atas-bawah'}.`);
+      showNotice(`Split layout switched to ${direction === 'lr' ? 'left-right' : 'top-bottom'}.`);
       return;
     }
 
@@ -244,13 +244,13 @@ function initTmuxShell(): void {
     const focusBtn = document.createElement('button');
     focusBtn.type = 'button';
     focusBtn.className = 'tmux-vkey';
-    focusBtn.textContent = '[o] Fokus';
+    focusBtn.textContent = '[o] Focus';
     focusBtn.addEventListener('click', () => setActivePane(activePaneIndex === 0 ? 1 : 0));
 
     const openLink = document.createElement('a');
     openLink.href = defaultTarget;
     openLink.className = 'tmux-vkey';
-    openLink.textContent = 'Buka penuh';
+    openLink.textContent = 'Open full';
     select.addEventListener('change', () => {
       openLink.href = select.value;
     });
@@ -258,7 +258,7 @@ function initTmuxShell(): void {
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'tmux-vkey';
-    closeBtn.textContent = '[x] Tutup';
+    closeBtn.textContent = '[x] Close';
     closeBtn.addEventListener('click', closeSplitPane);
 
     rightGroup.append(focusBtn, openLink, closeBtn);
@@ -273,12 +273,12 @@ function initTmuxShell(): void {
     secondaryPane = sec;
     setActivePane(1);
     void loadRouteIntoSecondaryPane(defaultTarget);
-    showNotice(`Split pane ${direction === 'lr' ? 'kiri-kanan' : 'atas-bawah'} aktif.`);
+    showNotice(`${direction === 'lr' ? 'Left-right' : 'Top-bottom'} split pane active.`);
   }
 
   function closeSplitPane(): void {
     if (!secondaryPane) {
-      showNotice('Hanya ada satu pane aktif.');
+      showNotice('Only one pane is active.');
       return;
     }
     secondaryPane.remove();
@@ -287,18 +287,18 @@ function initTmuxShell(): void {
     pane0.hidden = false;
     panesEl.classList.remove('tmux-panes--lr', 'tmux-panes--tb');
     setActivePane(0);
-    showNotice('Pane sekunder ditutup.');
+    showNotice('Secondary pane closed.');
   }
 
   function toggleZoomPane(): void {
     if (!secondaryPane) {
-      showNotice('Zoom membutuhkan minimal dua pane (Ctrl+B %).');
+      showNotice('Zoom requires at least two panes (Ctrl+B %).');
       return;
     }
     zoomed = !zoomed;
     pane0.hidden = zoomed && activePaneIndex !== 0;
     secondaryPane.hidden = zoomed && activePaneIndex !== 1;
-    showNotice(zoomed ? `Zoom pane ${activePaneIndex} aktif.` : 'Zoom dimatikan.');
+    showNotice(zoomed ? `Zoomed pane ${activePaneIndex}.` : 'Zoom disabled.');
   }
 
   function renderPaletteList(query: string): void {
@@ -309,7 +309,7 @@ function initTmuxShell(): void {
     if (items.length === 0) {
       const li = document.createElement('li');
       li.className = 'tmux-muted';
-      li.textContent = 'Tidak ada perintah yang cocok.';
+      li.textContent = 'No matching commands.';
       paletteList.appendChild(li);
       selectedCmdIndex = -1;
       return;
@@ -381,7 +381,7 @@ function initTmuxShell(): void {
         return;
       case 'focusPane':
         paletteDialog?.close();
-        if (!secondaryPane) showNotice('Belum ada pane kedua. Tekan Ctrl+B %.');
+        if (!secondaryPane) showNotice('No secondary pane open. Press Ctrl+B %.');
         else setActivePane(activePaneIndex === 0 ? 1 : 0);
         return;
       case 'zoomPane':
@@ -399,7 +399,7 @@ function initTmuxShell(): void {
       case 'refresh':
         paletteDialog?.close();
         document.dispatchEvent(new CustomEvent('tmux:refresh'));
-        showNotice('Menyegarkan data GitHub live...');
+        showNotice('Refreshing live GitHub data...');
         return;
       case 'help':
         paletteDialog?.close();
@@ -408,7 +408,7 @@ function initTmuxShell(): void {
       case 'external':
         paletteDialog?.close();
         window.open(parsed.url, '_blank', 'noopener,noreferrer');
-        showNotice(`Membuka ${parsed.label}`);
+        showNotice(`Opening ${parsed.label}`);
         return;
       case 'message':
         if (paletteOutput) {
@@ -462,7 +462,7 @@ function initTmuxShell(): void {
       else if (action === 'hsplit') openSplitPane('tb');
       else if (action === 'focus') {
         if (secondaryPane) setActivePane(activePaneIndex === 0 ? 1 : 0);
-        else showNotice('Belum ada pane kedua.');
+        else showNotice('No secondary pane open.');
       } else if (action === 'zoom') toggleZoomPane();
       else if (action === 'close') closeSplitPane();
       else if (action === 'theme') cycleTheme();
@@ -548,7 +548,7 @@ function initTmuxShell(): void {
       } else if (k === '?') {
         openHelp();
       } else if (k !== 'Escape') {
-        showNotice(`Shortcut Ctrl+B "${k}" tidak dikenali.`);
+        showNotice(`Unknown shortcut Ctrl+B "${k}".`);
       }
       return;
     }

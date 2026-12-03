@@ -1,26 +1,26 @@
 # DWNVRS Terminal HQ
 
-Website resmi organisasi GitHub **DWNVRS (DAWNVERSE)** berbasis workspace terminal **tmux**, dibangun dengan Astro SSR, TypeScript, dan Pure CSS.
+Official portal for the **DWNVRS (DAWNVERSE)** GitHub organization, built as a `tmux` terminal workspace with Astro SSR, TypeScript, and Pure CSS.
 
-## Fitur Utama
+## Key Features
 
-- **6 Window Tmux Terintegrasi:** `0:home`, `1:members` (`htop` + `neofetch`), `2:repos` (`git log` + `tree` + live GitHub API), `3:about` (`README.md`), `4:showcase` (katalog proyek + lightbox `<dialog>`), dan `5:contribute` (`CONTRIBUTING.md` + `SECURITY.md`).
-- **Navigasi Keyboard & Sentuh:** Prefix `Ctrl+B` (atau tombol `[ ^B ]`), split pane vertikal `%` / horizontal `"`, zoom `z`, pindah fokus `o`, tutup pane `x`, command palette `:`, dan panduan shortcut `?`.
-- **6 Tema Terminal Terverifikasi WCAG AA:** `dwnvrs` (default), `dawn-light`, `tokyo-night`, `gruvbox`, `catppuccin`, dan `dracula`, lengkap dengan toggle CRT scanlines.
-- **Sinkronisasi GitHub API:** Mengambil profil organisasi, daftar repo, member publik, serta dokumen `.github` secara server-side dengan TTL cache 5 menit dan fallback deterministik.
+- **Six Tmux Windows:** `0:home`, `1:members` (`htop` + `neofetch`), `2:repos` (`git log` + `tree` + live GitHub API), `3:about` (`README.md`), `4:showcase` (project catalog + `<dialog>` lightbox), and `5:contribute` (`CONTRIBUTING.md` + `SECURITY.md`).
+- **Keyboard & Touch Controls:** `Ctrl+B` prefix (or `[ ^B ]` button), vertical `%` and horizontal `"` split panes, zoom `z`, focus cycle `o`, close `x`, command palette `:`, and shortcut guide `?`.
+- **Six WCAG-AA Terminal Themes:** `dwnvrs` (default), `dawn-light`, `tokyo-night`, `gruvbox`, `catppuccin`, and `dracula`, with a CRT scanlines toggle.
+- **GitHub API Sync:** Server-side fetching for organization metadata, public repositories, public members, and `.github` community files with a 5-minute TTL cache and deterministic fallback.
 
-## Pengembangan Lokal
+## Local Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-Buka `http://localhost:4321/` di browser.
+Open `http://localhost:4321/` in your browser.
 
-## Variabel Lingkungan Opsional
+## Optional Environment Variables
 
-Salin `.env.example` menjadi `.env` jika ingin mengustomisasi target organisasi atau menaikkan rate limit GitHub API:
+Copy `.env.example` to `.env` to customize the target organization or increase GitHub API rate limits:
 
 ```env
 GITHUB_ORG=DWNVRS
@@ -28,11 +28,11 @@ GITHUB_TOKEN=
 PUBLIC_SITE_URL=https://dwnvrsorg.vercel.app
 ```
 
-## Verifikasi & Deploy Vercel
+## Verification & Vercel Deployment
 
 ```bash
 npx astro check
 npm run build
 ```
 
-Proyek memakai `@astrojs/vercel` (`output: 'server'`). Pasang `GITHUB_ORG`, `GITHUB_TOKEN` (opsional), dan `PUBLIC_SITE_URL` di **Vercel Project Settings -> Environment Variables** sebelum deploy produksi.
+This project uses `@astrojs/vercel` (`output: 'server'`). Set `GITHUB_ORG`, `GITHUB_TOKEN` (optional), and `PUBLIC_SITE_URL` in **Vercel Project Settings -> Environment Variables** before deploying to production.

@@ -12,16 +12,16 @@ const allLanguages = Array.from(
 
 <TmuxShell
   title="Repos"
-  description="Daftar repositori publik live dari organisasi GitHub DWNVRS dan ekosistem DAWNVERSE."
+  description="Live public repositories from the DWNVRS GitHub organization and DAWNVERSE ecosystem."
   activeWindow={2}
   canonicalPath="/repos"
 >
   <section aria-labelledby="repos-heading" class="repos-page">
     <p class="tmux-prompt">guest@dwnvrs:~$ git log --oneline --org=DWNVRS</p>
-    <h1 id="repos-heading" class="sr-only">Repositori Publik DWNVRS</h1>
+    <h1 id="repos-heading" class="sr-only">DWNVRS Public Repositories</h1>
 
-    <div class="repos-toolbar" role="region" aria-label="Kontrol tampilan dan filter repositori">
-      <div role="group" aria-label="Mode tampilan repositori" class="members-sort-group">
+    <div class="repos-toolbar" role="region" aria-label="Repository display and filter controls">
+      <div role="group" aria-label="Repository view mode" class="members-sort-group">
         <button type="button" class="tmux-vkey tmux-vkey--armed" data-repo-view="log" aria-pressed="true">
           git log --oneline
         </button>
@@ -30,7 +30,7 @@ const allLanguages = Array.from(
         </button>
       </div>
 
-      <div role="group" aria-label="Cakupan repositori" class="members-sort-group">
+      <div role="group" aria-label="Repository scope" class="members-sort-group">
         <button
           type="button"
           class={`tmux-vkey${initialScope === 'org' ? ' tmux-vkey--armed' : ''}`}
@@ -45,7 +45,7 @@ const allLanguages = Array.from(
           data-repo-scope="all"
           aria-pressed={initialScope === 'all' ? 'true' : 'false'}
         >
-          all:ekosistem
+          all:ecosystem
         </button>
       </div>
 
@@ -54,8 +54,8 @@ const allLanguages = Array.from(
         <input
           id="repos-grep-input"
           type="search"
-          placeholder="cari repo atau topik..."
-          aria-label="Filter repositori berdasarkan nama, bahasa, atau deskripsi"
+          placeholder="search repos or topics..."
+          aria-label="Filter repositories by name, language, or description"
         />
       </label>
 
@@ -74,9 +74,9 @@ const allLanguages = Array.from(
       </div>
     </div>
 
-    <div role="group" aria-label="Filter bahasa pemrograman" class="members-sort-group" data-lang-filters>
+    <div role="group" aria-label="Filter by programming language" class="members-sort-group" data-lang-filters>
       <button type="button" class="tmux-vkey tmux-vkey--armed" data-lang-filter="all" aria-pressed="true">
-        semua bahasa
+        all languages
       </button>
       {allLanguages.map((lang) => (
         <button type="button" class="tmux-vkey" data-lang-filter={lang} aria-pressed="false">
@@ -92,26 +92,26 @@ const allLanguages = Array.from(
     </p>
 
     <div class="repo-state-box" data-repos-loading hidden>
-      <p class="tmux-muted">Mengambil data terbaru dari GitHub API untuk organisasi DWNVRS...</p>
+      <p class="tmux-muted">Fetching latest data from the GitHub API for DWNVRS...</p>
     </div>
 
     <div class="repo-state-box repo-state-box--error" data-repos-error hidden>
-      <p class="tmux-danger" data-repos-error-text>Gagal mengambil data dari GitHub API.</p>
+      <p class="tmux-danger" data-repos-error-text>Failed to fetch data from the GitHub API.</p>
       <div class="members-sort-group">
-        <button type="button" class="tmux-vkey" data-repo-retry>Coba lagi</button>
+        <button type="button" class="tmux-vkey" data-repo-retry>Retry</button>
       </div>
     </div>
 
     <div class="repo-state-box" data-repos-empty hidden>
       <p class="tmux-warn" data-repos-empty-title>
-        Belum ada repositori publik di organisasi github.com/DWNVRS.
+        No public repositories in github.com/DWNVRS yet.
       </p>
       <p class="tmux-muted">
-        Anda dapat menerbitkan repositori pertama organisasi lewat GitHub CLI atau beralih melihat repositori ekosistem DAWNVERSE.
+        Publish your first organization repository via the GitHub CLI or switch to browse the DAWNVERSE ecosystem repositories.
       </p>
       <pre class="repo-code-snippet"><code>gh repo create DWNVRS/website --public --source=. --remote=origin --push</code></pre>
       <div class="members-sort-group">
-        <button type="button" class="tmux-vkey" data-switch-ecosystem>Lihat ekosistem DAWNVERSE</button>
+        <button type="button" class="tmux-vkey" data-switch-ecosystem>Browse DAWNVERSE ecosystem</button>
         <button type="button" class="tmux-vkey" data-reset-repo-filter hidden>Reset filter</button>
       </div>
     </div>
@@ -269,13 +269,13 @@ const allLanguages = Array.from(
     });
 
     if (countEl) {
-      countEl.textContent = `Menampilkan ${filtered.length} repositori (scope: ${scope === 'org' ? 'org:DWNVRS' : 'all:ekosistem'})`;
+      countEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'repository' : 'repositories'} (scope: ${scope === 'org' ? 'org:DWNVRS' : 'all:ecosystem'})`;
     }
     if (sourceEl) {
       sourceEl.textContent = `[${dataSource}]`;
     }
     if (updatedEl && fetchedAt) {
-      updatedEl.textContent = `sinkron: ${fetchedAt.slice(0, 19).replace('T', ' ')} UTC`;
+      updatedEl.textContent = `synced: ${fetchedAt.slice(0, 19).replace('T', ' ')} UTC`;
     }
 
     if (logList) logList.innerHTML = '';
@@ -290,8 +290,8 @@ const allLanguages = Array.from(
       if (emptyTitle) {
         emptyTitle.textContent =
           scope === 'org' && orgRepos.length === 0 && !hasActiveFilters
-            ? 'Belum ada repositori publik di organisasi github.com/DWNVRS.'
-            : 'Tidak ada repositori yang cocok dengan filter aktif.';
+            ? 'No public repositories in github.com/DWNVRS yet.'
+            : 'No repositories match the active filters.';
       }
       if (switchEcoBtn) switchEcoBtn.hidden = scope !== 'org';
       if (resetFilterBtn) resetFilterBtn.hidden = !hasActiveFilters;
@@ -332,14 +332,14 @@ const allLanguages = Array.from(
       dataSource = payload.source || 'live';
       fetchedAt = payload.fetchedAt || new Date().toISOString();
       if (payload.error && errorBox && errorText) {
-        errorText.textContent = `Peringatan API: ${payload.error}. Menampilkan data fallback.`;
+        errorText.textContent = `API warning: ${payload.error}. Showing fallback data.`;
         errorBox.hidden = false;
       }
       render();
     } catch (err) {
       if (errorBox && errorText) {
         errorText.textContent =
-          err instanceof Error ? `Gagal menyinkronkan GitHub API: ${err.message}` : 'Gagal menghubungi server.';
+          err instanceof Error ? `Failed to sync with the GitHub API: ${err.message}` : 'Failed to reach the server.';
         errorBox.hidden = false;
       }
     } finally {

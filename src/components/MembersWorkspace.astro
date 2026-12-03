@@ -16,20 +16,20 @@ const maxRepos = Math.max(1, ...members.map((m) => m.publicRepos));
 
 <section aria-labelledby="members-heading" class="members-page">
   <p class="tmux-prompt">guest@dwnvrs:~$ htop -u dwnvrs-team</p>
-  <h1 id="members-heading" class="sr-only">Daftar Maintainer dan Kontributor DWNVRS</h1>
+  <h1 id="members-heading" class="sr-only">DWNVRS Maintainers and Contributors</h1>
 
-  <div class="members-toolbar" role="region" aria-label="Filter dan pengurutan member">
+  <div class="members-toolbar" role="region" aria-label="Filter and sort members">
     <label for="members-grep-input" class="members-grep">
       <span class="tmux-muted">grep:</span>
       <input
         id="members-grep-input"
         type="search"
-        placeholder="cari handle, stack, peran..."
-        aria-label="Filter member berdasarkan handle, stack, atau peran"
+        placeholder="search handle, stack, role..."
+        aria-label="Filter members by handle, stack, or role"
       />
     </label>
 
-    <div role="group" aria-label="Urutkan tabel member" class="members-sort-group">
+    <div role="group" aria-label="Sort members table" class="members-sort-group">
       <span class="tmux-muted">sort -k:</span>
       <button type="button" class="tmux-vkey tmux-vkey--armed" data-sort-key="pid" aria-pressed="true">
         PID ↑
@@ -42,7 +42,7 @@ const maxRepos = Math.max(1, ...members.map((m) => m.publicRepos));
       </button>
     </div>
 
-    <div role="group" aria-label="Mode tampilan profil" class="members-sort-group">
+    <div role="group" aria-label="Profile display mode" class="members-sort-group">
       <button type="button" class="tmux-vkey tmux-vkey--armed" data-detail-mode="profile" aria-pressed="true">
         cat profile.txt
       </button>
@@ -61,7 +61,7 @@ const maxRepos = Math.max(1, ...members.map((m) => m.publicRepos));
       <div tabindex="0" role="region" aria-labelledby="htop-table-caption" class="htop-scroll">
         <table class="htop-table">
           <caption id="htop-table-caption" class="sr-only">
-            Tabel maintainer dan member publik organisasi GitHub DWNVRS
+            DWNVRS GitHub organization maintainers and public members
           </caption>
           <thead>
             <tr>
@@ -99,7 +99,7 @@ const maxRepos = Math.max(1, ...members.map((m) => m.publicRepos));
                     <progress
                       value={m.publicRepos}
                       max={maxRepos}
-                      aria-label={`${m.publicRepos} repositori publik`}
+                      aria-label={`${m.publicRepos} public repositories`}
                       class="htop-meter"
                     ></progress>
                   </td>
@@ -115,24 +115,24 @@ const maxRepos = Math.max(1, ...members.map((m) => m.publicRepos));
       </div>
 
       <div class="repo-state-box" data-members-empty hidden>
-        <p class="tmux-warn">Tidak ada member yang cocok dengan kata kunci pencarian.</p>
+        <p class="tmux-warn">No members match your search query.</p>
         <div>
           <button type="button" class="tmux-vkey" data-reset-member-filter>Reset filter</button>
         </div>
       </div>
 
       <div class="htop-footer">
-        <span>Data profil disinkronkan dari GitHub API ({source}).</span>
-        <span>Anggota tambahan muncul otomatis saat keanggotaan organisasi DWNVRS diatur publik di GitHub.</span>
+        <span>Profile data synced from the GitHub API ({source}).</span>
+        <span>Additional members appear automatically when their DWNVRS organization membership is set to public on GitHub.</span>
       </div>
     </div>
 
-    <aside class="member-detail" aria-label="Detail profil terpilih">
+    <aside class="member-detail" aria-label="Selected profile details">
       <div data-view-profile>
         <div class="member-card-head">
           <img
             src={activeMember.avatarUrl}
-            alt={`Foto profil ${activeMember.name} (@${activeMember.handle})`}
+            alt={`Profile photo of ${activeMember.name} (@${activeMember.handle})`}
             width="64"
             height="64"
             class="member-avatar-img"
@@ -142,7 +142,7 @@ const maxRepos = Math.max(1, ...members.map((m) => m.publicRepos));
             <h2 class="member-name" data-detail-name>{activeMember.name} (@{activeMember.handle})</h2>
             <p class="member-role" data-detail-role>{activeMember.role} - {activeMember.location}</p>
             <p class="tmux-muted tabular-nums" data-detail-stats>
-              Repos publik: {activeMember.publicRepos} | Followers: {activeMember.followers}
+              Public repos: {activeMember.publicRepos} | Followers: {activeMember.followers}
             </p>
           </div>
         </div>
@@ -254,7 +254,7 @@ const maxRepos = Math.max(1, ...members.map((m) => m.publicRepos));
     const avatar = document.querySelector<HTMLImageElement>('[data-detail-avatar]');
     if (avatar) {
       avatar.src = m.avatarUrl;
-      avatar.alt = `Foto profil ${m.name} (@${m.handle})`;
+      avatar.alt = `Profile photo of ${m.name} (@${m.handle})`;
     }
     const setText = (sel: string, txt: string) => {
       const el = document.querySelector(sel);
@@ -262,7 +262,7 @@ const maxRepos = Math.max(1, ...members.map((m) => m.publicRepos));
     };
     setText('[data-detail-name]', `${m.name} (@${m.handle})`);
     setText('[data-detail-role]', `${m.role} - ${m.location}`);
-    setText('[data-detail-stats]', `Repos publik: ${m.publicRepos} | Followers: ${m.followers}`);
+    setText('[data-detail-stats]', `Public repos: ${m.publicRepos} | Followers: ${m.followers}`);
     setText('[data-detail-bio]', m.bio);
     setText('[data-nf-user]', `${m.handle}@dwnvrs`);
     setText('[data-nf-role]', m.role);

@@ -17,7 +17,7 @@ const ecosystemCount = reposData.ecosystemRepos.length;
 
 <TmuxShell
   title="Home"
-  description="Portal organisasi GitHub DWNVRS (DAWNVERSE) bergaya workspace terminal tmux dengan info live GitHub, daftar member htop, katalog repositori, dan panduan kontribusi."
+  description="Tmux-style terminal workspace for the DWNVRS (DAWNVERSE) GitHub organization with live GitHub status, htop member directory, repository browser, and contribution docs."
   activeWindow={0}
   canonicalPath="/"
 >
@@ -38,11 +38,11 @@ const ecosystemCount = reposData.ecosystemRepos.length;
       </p>
 
       <h1 id="home-heading" class="home-heading">DAWNVERSE Open-Source Workspace</h1>
-      <p class="home-subtitle">Markas resmi organisasi GitHub {ORG_CONFIG.name} ({ORG_CONFIG.fullName})</p>
+      <p class="home-subtitle">Official GitHub organization HQ for {ORG_CONFIG.name} ({ORG_CONFIG.fullName})</p>
 
       <p class="home-intro">
-        Selamat datang di ruang kerja terminal {ORG_CONFIG.name}. Kami membangun aplikasi web full-stack, sistem
-        desain aksesibel, dan perkakas pengembang yang cepat dengan Astro, TypeScript, dan workflow AI-assisted dari Indonesia.
+        Welcome to the {ORG_CONFIG.name} terminal workspace. We build full-stack web applications, accessible design
+        systems, and fast developer tools with Astro, TypeScript, and AI-assisted workflows from Indonesia.
       </p>
 
       <ul class="tmux-nav-list">
@@ -57,11 +57,11 @@ const ecosystemCount = reposData.ecosystemRepos.length;
       </ul>
 
       <p class="tmux-muted">
-        Pintasan: <kbd>Ctrl+B</kbd> lalu <kbd>0..5</kbd> pindah window, <kbd>Ctrl+B</kbd> lalu <kbd>%</kbd> split
-        layar, <kbd>:</kbd> command palette, <kbd>?</kbd> tema dan panduan.
+        Shortcuts: <kbd>Ctrl+B</kbd> then <kbd>0..5</kbd> to switch windows, <kbd>Ctrl+B</kbd> then <kbd>%</kbd> to
+        split panes, <kbd>:</kbd> for the command palette, <kbd>?</kbd> for themes and help.
       </p>
 
-      <div class="home-status-box" role="region" aria-label="Status organisasi DWNVRS">
+      <div class="home-status-box" role="region" aria-label="DWNVRS organization status">
         <p class="home-status-title">┌─ dwnvrs status</p>
         <dl class="home-status-grid">
           <div>
@@ -87,20 +87,22 @@ const ecosystemCount = reposData.ecosystemRepos.length;
           <div>
             <dt>repos</dt>
             <dd class="tabular-nums">
-              {publicRepoCount} publik ({ecosystemCount} ekosistem) [{reposData.source}]
+              {publicRepoCount} public ({ecosystemCount} ecosystem) [{reposData.source}]
             </dd>
           </div>
           <div>
-            <dt>member</dt>
-            <dd class="tabular-nums">{membersData.members.length} maintainer aktif</dd>
+            <dt>members</dt>
+            <dd class="tabular-nums">
+              {membersData.members.length} active {membersData.members.length === 1 ? 'maintainer' : 'maintainers'}
+            </dd>
           </div>
           <div>
-            <dt>lokasi</dt>
+            <dt>location</dt>
             <dd>{overview.location}</dd>
           </div>
           <div class="home-status-wide">
             <dt>status</dt>
-            <dd><span class="tmux-ok">[ OK ]</span> siap menerima PR, issue, dan kolaborasi terbuka</dd>
+            <dd><span class="tmux-ok">[ OK ]</span> open to PRs, issues, and community collaboration</dd>
           </div>
         </dl>
       </div>
@@ -110,11 +112,11 @@ const ecosystemCount = reposData.ecosystemRepos.length;
           type="button"
           class="home-prompt-btn"
           data-tmux-palette
-          aria-label="Buka command palette dari prompt terminal"
+          aria-label="Open command palette from terminal prompt"
         >
           guest@dwnvrs:~$ <span class="tmux-cursor" aria-hidden="true">▮</span>
         </button>
-        <button type="button" class="tmux-vkey" data-tmux-help>Pilih tema (6)</button>
+        <button type="button" class="tmux-vkey" data-tmux-help>Themes (6)</button>
       </div>
     </div>
 

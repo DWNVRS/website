@@ -17,11 +17,11 @@ const commandLine = isContrib
 <section aria-labelledby="doc-heading" class="contribute-page">
   <p class="tmux-prompt">{commandLine}</p>
   <h1 id="doc-heading" class="sr-only">
-    {isContrib ? 'Panduan Kontribusi DWNVRS' : 'Kebijakan Keamanan DWNVRS'}
+    {isContrib ? 'DWNVRS Contribution Guide' : 'DWNVRS Security Policy'}
   </h1>
 
   <div class="doc-toolbar">
-    <nav aria-label="Dokumen komunitas DWNVRS" class="members-sort-group">
+    <nav aria-label="DWNVRS community documents" class="members-sort-group">
       <a
         href="/contribute"
         aria-current={isContrib ? 'page' : undefined}
@@ -40,7 +40,7 @@ const commandLine = isContrib
 
     <div class="members-sort-group">
       <a href={ORG_CONFIG.githubUrl} target="_blank" rel="noopener noreferrer" class="tmux-vkey">
-        Organisasi GitHub
+        GitHub Organization
       </a>
       <a
         href={`${ORG_CONFIG.githubUrl}/.github/security/advisories/new`}
@@ -48,7 +48,7 @@ const commandLine = isContrib
         rel="noopener noreferrer"
         class="tmux-vkey"
       >
-        Laporkan Kerentanan (Privat)
+        Report a Vulnerability (Private)
       </a>
     </div>
   </div>
@@ -67,42 +67,42 @@ const commandLine = isContrib
         <ul class="about-timeline">
           <li>
             <span class="about-hash">ui</span>
-            <span>Tambahkan tema terminal WCAG-AA baru, sempurnakan navigasi keyboard, atau shortcut palette (:)</span>
+            <span>Add new WCAG-AA terminal themes, refine keyboard navigation, or extend the command palette (:)</span>
           </li>
           <li>
             <span class="about-hash">ts</span>
-            <span>Perkuat modul sinkronisasi GitHub API, cache server, atau uji regresi endpoint `/api/github.json`</span>
+            <span>Strengthen the GitHub API sync module, server cache, or regression checks for /api/github.json</span>
           </li>
           <li>
             <span class="about-hash">doc</span>
-            <span>Lengkapi dokumen `.github` organisasi (`profile/README.md`, `CONTRIBUTING.md`, `SECURITY.md`)</span>
+            <span>Expand organization .github documentation (profile/README.md, CONTRIBUTING.md, SECURITY.md)</span>
           </li>
         </ul>
       </div>
 
       <div class="member-actions">
         <a href={ORG_CONFIG.githubUrl} target="_blank" rel="noopener noreferrer" class="tmux-vkey">
-          Buka github.com/DWNVRS
+          Open github.com/DWNVRS
         </a>
         <a href="/repos" class="tmux-vkey">2:repos</a>
         <a href="/about" class="tmux-vkey">3:about</a>
       </div>
     </div>
 
-    <aside aria-label="Ringkasan pemeriksaan dan aturan kontribusi" class="about-aside">
+    <aside aria-label="Contribution checks and repository rules" class="about-aside">
       <div class="about-card">
         <p class="tmux-prompt">$ npm run check --required</p>
         <ul class="about-timeline">
           <li><span class="about-hash">01</span><span>npx astro check (0 errors)</span></li>
           <li><span class="about-hash">02</span><span>npm run build (SSR bundle clean)</span></li>
-          <li><span class="about-hash">03</span><span>Kontras WCAG AA terverifikasi di 6 tema</span></li>
-          <li><span class="about-hash">04</span><span>Commit jelas: feat / fix / docs / refactor</span></li>
+          <li><span class="about-hash">03</span><span>WCAG AA contrast verified across all 6 themes</span></li>
+          <li><span class="about-hash">04</span><span>Clear commit prefixes: feat / fix / docs / refactor</span></li>
         </ul>
       </div>
 
       <div class="about-card">
         <p class="tmux-prompt">$ git clone --quickstart</p>
-        <pre class="repo-code-snippet"><code>git clone https://github.com/Dawnistrator/dwnvrs.git
+        <pre class="repo-code-snippet"><code>git clone https://github.com/DWNVRS/website.git
 npm install
 npm run dev</code></pre>
       </div>
@@ -110,10 +110,10 @@ npm run dev</code></pre>
       <div class="about-card">
         <p class="tmux-prompt">$ contrib --rules</p>
         <dl class="about-kv">
-          <div><dt>Branch utama</dt><dd>main</dd></div>
+          <div><dt>Default branch</dt><dd>main</dd></div>
           <div><dt>Runtime</dt><dd>Node.js 22+</dd></div>
-          <div><dt>Lisensi</dt><dd>MIT</dd></div>
-          <div><dt>Keamanan</dt><dd>Private Advisory Only</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Security</dt><dd>Private Advisory Only</dd></div>
         </dl>
       </div>
 

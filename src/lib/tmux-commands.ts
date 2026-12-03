@@ -29,30 +29,30 @@ export interface CommandEntry {
 }
 
 export const COMMAND_CATALOG: CommandEntry[] = [
-  { cmd: ':0', desc: 'Pindah ke 0:home', keywords: ['home', 'beranda', '0'] },
-  { cmd: ':1', desc: 'Pindah ke 1:members (htop)', keywords: ['members', 'tim', 'htop', '1'] },
-  { cmd: ':2', desc: 'Pindah ke 2:repos (git log)', keywords: ['repos', 'github', 'git', '2'] },
-  { cmd: ':3', desc: 'Pindah ke 3:about (README)', keywords: ['about', 'readme', '3'] },
-  { cmd: ':4', desc: 'Pindah ke 4:showcase (katalog)', keywords: ['showcase', 'gallery', 'proyek', '4'] },
-  { cmd: ':5', desc: 'Pindah ke 5:contribute (CONTRIBUTING)', keywords: ['contribute', 'pr', 'security', '5'] },
-  { cmd: ':security', desc: 'Buka kebijakan keamanan (SECURITY.md)', keywords: ['security', 'kerentanan'] },
-  { cmd: ':vsplit', desc: 'Bagi layar kiri-kanan (Ctrl+B %)', keywords: ['split', 'vsplit', 'pane', '%'] },
-  { cmd: ':hsplit', desc: 'Bagi layar atas-bawah (Ctrl+B ")', keywords: ['hsplit', 'split', 'pane', '"'] },
-  { cmd: ':zoom', desc: 'Toggle zoom pane aktif (Ctrl+B z)', keywords: ['zoom', 'maximize', 'z'] },
-  { cmd: ':close', desc: 'Tutup pane sekunder (Ctrl+B x)', keywords: ['close', 'tutup', 'x'] },
-  { cmd: ':theme', desc: 'Ganti ke tema berikutnya', keywords: ['theme', 'tema', 'warna'] },
-  { cmd: ':theme dwnvrs', desc: 'Tema default Dawn Violet Dark', keywords: ['theme', 'dwnvrs', 'dark'] },
-  { cmd: ':theme dawn-light', desc: 'Tema terang Dawn Light', keywords: ['theme', 'light', 'terang'] },
-  { cmd: ':theme tokyo-night', desc: 'Tema Tokyo Night', keywords: ['theme', 'tokyo'] },
-  { cmd: ':theme gruvbox', desc: 'Tema Gruvbox Dark', keywords: ['theme', 'gruvbox'] },
-  { cmd: ':theme catppuccin', desc: 'Tema Catppuccin Mocha', keywords: ['theme', 'catppuccin'] },
-  { cmd: ':theme dracula', desc: 'Tema Dracula', keywords: ['theme', 'dracula'] },
-  { cmd: ':crt', desc: 'Toggle overlay scanlines CRT', keywords: ['crt', 'scanline'] },
-  { cmd: ':refresh', desc: 'Muat ulang data live GitHub API', keywords: ['refresh', 'sync', 'reload'] },
-  { cmd: ':whoami', desc: 'Tampilkan identitas sesi aktif', keywords: ['whoami', 'info'] },
-  { cmd: ':github', desc: 'Buka github.com/DWNVRS di tab baru', keywords: ['github', 'org'] },
-  { cmd: ':help', desc: 'Buka panduan keybinding dan tema (?)', keywords: ['help', 'bantuan', 'shortcut'] },
-  { cmd: ':q!', desc: 'Keluar darurat ala vim (peringatan santai)', keywords: ['quit', 'q', 'vim'] },
+  { cmd: ':0', desc: 'Switch to 0:home', keywords: ['home', 'index', '0'] },
+  { cmd: ':1', desc: 'Switch to 1:members (htop)', keywords: ['members', 'team', 'htop', '1'] },
+  { cmd: ':2', desc: 'Switch to 2:repos (git log)', keywords: ['repos', 'github', 'git', '2'] },
+  { cmd: ':3', desc: 'Switch to 3:about (README)', keywords: ['about', 'readme', '3'] },
+  { cmd: ':4', desc: 'Switch to 4:showcase (catalog)', keywords: ['showcase', 'gallery', 'projects', '4'] },
+  { cmd: ':5', desc: 'Switch to 5:contribute (CONTRIBUTING)', keywords: ['contribute', 'pr', 'security', '5'] },
+  { cmd: ':security', desc: 'Open security policy (SECURITY.md)', keywords: ['security', 'vulnerability'] },
+  { cmd: ':vsplit', desc: 'Split viewport left-right (Ctrl+B %)', keywords: ['split', 'vsplit', 'pane', '%'] },
+  { cmd: ':hsplit', desc: 'Split viewport top-bottom (Ctrl+B ")', keywords: ['hsplit', 'split', 'pane', '"'] },
+  { cmd: ':zoom', desc: 'Toggle active pane zoom (Ctrl+B z)', keywords: ['zoom', 'maximize', 'z'] },
+  { cmd: ':close', desc: 'Close secondary pane (Ctrl+B x)', keywords: ['close', 'pane', 'x'] },
+  { cmd: ':theme', desc: 'Cycle to next terminal theme', keywords: ['theme', 'color', 'palette'] },
+  { cmd: ':theme dwnvrs', desc: 'Default Dawn Violet Dark theme', keywords: ['theme', 'dwnvrs', 'dark'] },
+  { cmd: ':theme dawn-light', desc: 'Light theme Dawn Light', keywords: ['theme', 'light', 'dawn'] },
+  { cmd: ':theme tokyo-night', desc: 'Tokyo Night theme', keywords: ['theme', 'tokyo'] },
+  { cmd: ':theme gruvbox', desc: 'Gruvbox Dark theme', keywords: ['theme', 'gruvbox'] },
+  { cmd: ':theme catppuccin', desc: 'Catppuccin Mocha theme', keywords: ['theme', 'catppuccin'] },
+  { cmd: ':theme dracula', desc: 'Dracula theme', keywords: ['theme', 'dracula'] },
+  { cmd: ':crt', desc: 'Toggle CRT scanlines overlay', keywords: ['crt', 'scanline'] },
+  { cmd: ':refresh', desc: 'Refresh live GitHub API data', keywords: ['refresh', 'sync', 'reload'] },
+  { cmd: ':whoami', desc: 'Show active session identity', keywords: ['whoami', 'info'] },
+  { cmd: ':github', desc: 'Open github.com/DWNVRS in a new tab', keywords: ['github', 'org'] },
+  { cmd: ':help', desc: 'Open keybindings and themes guide (?)', keywords: ['help', 'shortcuts', 'guide'] },
+  { cmd: ':q!', desc: 'Vim-style emergency exit (friendly notice)', keywords: ['quit', 'q', 'vim'] },
 ];
 
 export type ParsedCommand =
@@ -88,7 +88,7 @@ const ROUTE_MAP: Record<string, { path: string; label: string }> = {
 export function parseTmuxCommand(rawInput: string): ParsedCommand {
   const cleaned = rawInput.trim().replace(/^:/, '').toLowerCase();
   if (!cleaned) {
-    return { type: 'message', text: 'Ketik perintah (mis. :theme, :repos, :vsplit, :help).', tone: 'warn' };
+    return { type: 'message', text: 'Type a command (e.g. :theme, :repos, :vsplit, :help).', tone: 'warn' };
   }
 
   if (ROUTE_MAP[cleaned]) {
@@ -106,7 +106,7 @@ export function parseTmuxCommand(rawInput: string): ParsedCommand {
     if (!match) {
       return {
         type: 'message',
-        text: `Tema "${arg}" tidak dikenal. Pilihan: ${TMUX_THEMES.map((t) => t.id).join(', ')}.`,
+        text: `Unknown theme "${arg}". Available: ${TMUX_THEMES.map((t) => t.id).join(', ')}.`,
         tone: 'danger',
       };
     }
@@ -144,12 +144,12 @@ export function parseTmuxCommand(rawInput: string): ParsedCommand {
     return { type: 'external', url: 'https://github.com/DWNVRS', label: 'github.com/DWNVRS' };
   }
   if (cleaned === 'q' || cleaned === 'q!' || cleaned === 'wq') {
-    return { type: 'message', text: 'Sesi [dwnvrs] tetap berjalan. Pakai tab window atau Ctrl+B 0..5.', tone: 'warn' };
+    return { type: 'message', text: 'Session [dwnvrs] stays attached. Use window tabs or Ctrl+B 0..5.', tone: 'warn' };
   }
 
   return {
     type: 'message',
-    text: `Perintah ":${cleaned}" tidak ditemukan. Coba :help atau pilih dari daftar.`,
+    text: `Command ":${cleaned}" not found. Try :help or choose from the list.`,
     tone: 'danger',
   };
 }

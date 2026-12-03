@@ -15,13 +15,13 @@ const coreStack = ['Astro', 'TypeScript', 'Pure CSS', 'Next.js', 'React', 'Supab
 
 <TmuxShell
   title="About"
-  description="Tentang organisasi DWNVRS (DAWNVERSE), arsitektur server-first, stack inti, dan linimasa rilis."
+  description="About the DWNVRS (DAWNVERSE) organization, server-first architecture, core stack, and release timeline."
   activeWindow={3}
   canonicalPath="/about"
 >
   <section aria-labelledby="about-heading" class="about-page">
     <p class="tmux-prompt">guest@dwnvrs:~$ cat README.md</p>
-    <h1 id="about-heading" class="sr-only">Tentang DWNVRS (DAWNVERSE)</h1>
+    <h1 id="about-heading" class="sr-only">About DWNVRS (DAWNVERSE)</h1>
 
     <div class="doc-toolbar">
       <span>Org: {overview.login} ({ORG_CONFIG.fullName})</span>
@@ -47,33 +47,33 @@ const coreStack = ['Astro', 'TypeScript', 'Pure CSS', 'Next.js', 'React', 'Supab
         </div>
       </div>
 
-      <aside aria-label="Ringkasan teknis organisasi DWNVRS" class="about-aside">
+      <aside aria-label="DWNVRS technical summary" class="about-aside">
         <div class="about-card">
           <p class="tmux-prompt">$ orgctl status --org {overview.login}</p>
           <div class="gh-stats-grid">
             <div class="gh-stat-box">
               <span class="gh-stat-val tabular-nums">{reposData.repos.length}</span>
-              <span class="gh-stat-lbl">Repo Publik Org</span>
+              <span class="gh-stat-lbl">Public Org Repos</span>
             </div>
             <div class="gh-stat-box">
               <span class="gh-stat-val tabular-nums">{membersData.members.length}</span>
-              <span class="gh-stat-lbl">Maintainer Aktif</span>
+              <span class="gh-stat-lbl">Active Maintainers</span>
             </div>
             <div class="gh-stat-box">
               <span class="gh-stat-val tabular-nums">{ORG_CONFIG.founded.slice(0, 4)}</span>
-              <span class="gh-stat-lbl">Tahun Berdiri</span>
+              <span class="gh-stat-lbl">Founded</span>
             </div>
             <div class="gh-stat-box">
               <span class="gh-stat-val">{reposData.ecosystemRepos.length}</span>
-              <span class="gh-stat-lbl">Repo Ekosistem</span>
+              <span class="gh-stat-lbl">Ecosystem Repos</span>
             </div>
           </div>
 
           <dl class="about-kv">
-            <div><dt>Lokasi</dt><dd>{overview.location}</dd></div>
+            <div><dt>Location</dt><dd>{overview.location}</dd></div>
             <div><dt>Website</dt><dd><a href={overview.blog} target="_blank" rel="noopener noreferrer">dawnverse.my.id</a></dd></div>
             <div><dt>Engine</dt><dd>Astro SSR + Pure CSS</dd></div>
-            <div><dt>Lisensi</dt><dd>MIT</dd></div>
+            <div><dt>License</dt><dd>MIT</dd></div>
           </dl>
         </div>
 
@@ -91,15 +91,15 @@ const coreStack = ['Astro', 'TypeScript', 'Pure CSS', 'Next.js', 'React', 'Supab
           <ul class="about-timeline">
             <li>
               <span class="about-hash">2026-11</span>
-              <span>Rilis portfolio personal Dawnistrator/dwnvrs (Astro + Supabase + Material 3)</span>
+              <span>Launched Dawnistrator/dwnvrs personal portfolio (Astro + Supabase + Material 3)</span>
             </li>
             <li>
               <span class="about-hash">2026-12</span>
-              <span>Inisialisasi organisasi GitHub github.com/DWNVRS (DAWNVERSE)</span>
+              <span>Initialized the github.com/DWNVRS (DAWNVERSE) GitHub organization</span>
             </li>
             <li>
               <span class="about-hash">HEAD</span>
-              <span>Peluncuran workspace terminal tmux DWNVRS dengan 6 tema WCAG AA</span>
+              <span>Shipped the DWNVRS tmux terminal workspace with 6 WCAG-AA themes</span>
             </li>
           </ul>
         </div>
