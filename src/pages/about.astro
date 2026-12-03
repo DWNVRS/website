@@ -1,0 +1,109 @@
+---
+import TmuxShell from '../components/TmuxShell.astro';
+import { ORG_CONFIG } from '../data/org';
+import { getCommunityDoc, getOrgMembers, getOrgOverview, getOrgRepos } from '../lib/github';
+
+const [overview, reposData, membersData, readmeDoc] = await Promise.all([
+  getOrgOverview(),
+  getOrgRepos(),
+  getOrgMembers(),
+  getCommunityDoc('README'),
+]);
+
+const coreStack = ['Astro', 'TypeScript', 'Pure CSS', 'Next.js', 'React', 'Supabase', 'PostgreSQL', 'tmux UI'];
+---
+
+<TmuxShell
+  title="About"
+  description="Tentang organisasi DWNVRS (DAWNVERSE), arsitektur server-first, stack inti, dan linimasa rilis."
+  activeWindow={3}
+  canonicalPath="/about"
+>
+  <section aria-labelledby="about-heading" class="about-page">
+    <p class="tmux-prompt">guest@dwnvrs:~$ cat README.md</p>
+    <h1 id="about-heading" class="sr-only">Tentang DWNVRS (DAWNVERSE)</h1>
+
+    <div class="doc-toolbar">
+      <span>Org: {overview.login} ({ORG_CONFIG.fullName})</span>
+      <a href={overview.htmlUrl} target="_blank" rel="noopener noreferrer" class="tmux-vkey">
+        github.com/{overview.login}
+      </a>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-main">
+        <p class="repos-status-line">
+          <span>source: {readmeDoc.repoPath}</span>
+          <span class="source-badge">[{readmeDoc.source}]</span>
+        </p>
+
+        <article class="md-body" set:html={readmeDoc.html} />
+
+        <div class="member-actions">
+          <a href="/members" class="tmux-vkey">1:members</a>
+          <a href="/repos" class="tmux-vkey">2:repos</a>
+          <a href="/showcase" class="tmux-vkey">4:showcase</a>
+          <a href="/contribute" class="tmux-vkey">5:contribute</a>
+        </div>
+      </div>
+
+      <aside aria-label="Ringkasan teknis organisasi DWNVRS" class="about-aside">
+        <div class="about-card">
+          <p class="tmux-prompt">$ orgctl status --org {overview.login}</p>
+          <div class="gh-stats-grid">
+            <div class="gh-stat-box">
+              <span class="gh-stat-val tabular-nums">{reposData.repos.length}</span>
+              <span class="gh-stat-lbl">Repo Publik Org</span>
+            </div>
+            <div class="gh-stat-box">
+              <span class="gh-stat-val tabular-nums">{membersData.members.length}</span>
+              <span class="gh-stat-lbl">Maintainer Aktif</span>
+            </div>
+            <div class="gh-stat-box">
+              <span class="gh-stat-val tabular-nums">{ORG_CONFIG.founded.slice(0, 4)}</span>
+              <span class="gh-stat-lbl">Tahun Berdiri</span>
+            </div>
+            <div class="gh-stat-box">
+              <span class="gh-stat-val">{reposData.ecosystemRepos.length}</span>
+              <span class="gh-stat-lbl">Repo Ekosistem</span>
+            </div>
+          </div>
+
+          <dl class="about-kv">
+            <div><dt>Lokasi</dt><dd>{overview.location}</dd></div>
+            <div><dt>Website</dt><dd><a href={overview.blog} target="_blank" rel="noopener noreferrer">dawnverse.my.id</a></dd></div>
+            <div><dt>Engine</dt><dd>Astro SSR + Pure CSS</dd></div>
+            <div><dt>Lisensi</dt><dd>MIT</dd></div>
+          </dl>
+        </div>
+
+        <div class="about-card">
+          <p class="tmux-prompt">$ stack --core</p>
+          <div class="member-stack">
+            {coreStack.map((item) => (
+              <span class="member-chip">{item}</span>
+            ))}
+          </div>
+        </div>
+
+        <div class="about-card">
+          <p class="tmux-prompt">$ git log --reverse --oneline</p>
+          <ul class="about-timeline">
+            <li>
+              <span class="about-hash">2026-11</span>
+              <span>Rilis portfolio personal Dawnistrator/dwnvrs (Astro + Supabase + Material 3)</span>
+            </li>
+            <li>
+              <span class="about-hash">2026-12</span>
+              <span>Inisialisasi organisasi GitHub github.com/DWNVRS (DAWNVERSE)</span>
+            </li>
+            <li>
+              <span class="about-hash">HEAD</span>
+              <span>Peluncuran workspace terminal tmux DWNVRS dengan 6 tema WCAG AA</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</TmuxShell>

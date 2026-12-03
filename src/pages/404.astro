@@ -1,0 +1,32 @@
+---
+import TmuxShell from '../components/TmuxShell.astro';
+import { TMUX_WINDOWS } from '../data/org';
+
+const requestedPath = Astro.url.pathname;
+Astro.response.status = 404;
+---
+
+<TmuxShell
+  title="404 Not Found"
+  description="Halaman atau rute terminal DWNVRS tidak ditemukan."
+  activeWindow={0}
+  canonicalPath="/404"
+>
+  <section aria-labelledby="not-found-heading" class="repos-page">
+    <p class="tmux-prompt">guest@dwnvrs:~$ cd {requestedPath}</p>
+    <h1 id="not-found-heading" class="home-heading">404: Jalur tidak ditemukan</h1>
+    <div class="repo-state-box repo-state-box--error">
+      <p class="tmux-danger">
+        bash: cd: {requestedPath}: No such file or directory
+      </p>
+      <p class="tmux-muted">
+        Pilih salah satu window tmux di bawah atau tekan Ctrl+B lalu 0..5 untuk kembali ke sesi aktif.
+      </p>
+      <div class="members-sort-group">
+        {TMUX_WINDOWS.map((win) => (
+          <a href={win.path} class="tmux-vkey">{win.key}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+</TmuxShell>

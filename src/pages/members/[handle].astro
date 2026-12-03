@@ -1,0 +1,23 @@
+---
+import MembersWorkspace from '../../components/MembersWorkspace.astro';
+import TmuxShell from '../../components/TmuxShell.astro';
+import { getOrgMembers } from '../../lib/github';
+
+const { handle } = Astro.params;
+const membersData = await getOrgMembers();
+const selected = membersData.members.find((m) => m.handle.toLowerCase() === (handle || '').toLowerCase());
+const displayName = selected ? `${selected.name} (@${selected.handle})` : 'Members';
+---
+
+<TmuxShell
+  title={displayName}
+  description={`Profil maintainer ${displayName} di organisasi GitHub DWNVRS.`}
+  activeWindow={1}
+  canonicalPath={`/members/${handle || ''}`}
+>
+  <MembersWorkspace
+    members={membersData.members}
+    source={membersData.source}
+    selectedHandle={handle}
+  />
+</TmuxShell>

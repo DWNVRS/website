@@ -1,0 +1,16 @@
+---
+import MembersWorkspace from '../../components/MembersWorkspace.astro';
+import TmuxShell from '../../components/TmuxShell.astro';
+import { getOrgMembers } from '../../lib/github';
+
+const membersData = await getOrgMembers();
+---
+
+<TmuxShell
+  title="Members"
+  description="Daftar maintainer dan kontributor DWNVRS dalam tampilan htop dan neofetch."
+  activeWindow={1}
+  canonicalPath="/members"
+>
+  <MembersWorkspace members={membersData.members} source={membersData.source} />
+</TmuxShell>

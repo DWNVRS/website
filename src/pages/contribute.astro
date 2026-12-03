@@ -1,0 +1,16 @@
+---
+import CommunityDocPage from '../components/CommunityDocPage.astro';
+import TmuxShell from '../components/TmuxShell.astro';
+import { getCommunityDoc } from '../lib/github';
+
+const doc = await getCommunityDoc('CONTRIBUTING');
+---
+
+<TmuxShell
+  title="Contribute"
+  description="Panduan kontribusi pull request, cek kualitas kode, dan aturan kolaborasi DWNVRS."
+  activeWindow={5}
+  canonicalPath="/contribute"
+>
+  <CommunityDocPage docKind="CONTRIBUTING" doc={doc} />
+</TmuxShell>

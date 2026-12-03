@@ -1,0 +1,16 @@
+---
+import CommunityDocPage from '../components/CommunityDocPage.astro';
+import TmuxShell from '../components/TmuxShell.astro';
+import { getCommunityDoc } from '../lib/github';
+
+const doc = await getCommunityDoc('SECURITY');
+---
+
+<TmuxShell
+  title="Security Policy"
+  description="Kebijakan keamanan dan panduan pelaporan kerentanan secara privat di organisasi DWNVRS."
+  activeWindow={5}
+  canonicalPath="/security"
+>
+  <CommunityDocPage docKind="SECURITY" doc={doc} />
+</TmuxShell>

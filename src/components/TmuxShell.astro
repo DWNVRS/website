@@ -1,0 +1,247 @@
+---
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '@fontsource/ibm-plex-mono/700.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/tmux.css';
+import '../styles/pages.css';
+import BrandMark from './BrandMark.astro';
+import { ORG_CONFIG, TMUX_WINDOWS } from '../data/org';
+import { COMMAND_CATALOG, TMUX_THEMES } from '../lib/tmux-commands';
+
+interface Props {
+  title: string;
+  description: string;
+  activeWindow: number;
+  canonicalPath: string;
+}
+
+const { title, description, activeWindow, canonicalPath } = Astro.props;
+const envSiteUrl =
+  (import.meta.env as Record<string, string | undefined>).PUBLIC_SITE_URL ||
+  (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.PUBLIC_SITE_URL;
+const siteBase = (envSiteUrl || Astro.site?.toString() || 'https://dwnvrs-website.vercel.app').replace(/\/$/, '');
+const canonicalUrl = `${siteBase}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+const fullTitle = `${title} - ${ORG_CONFIG.name}`;
+---
+
+<!doctype html>
+<html lang="id" class="theme-dwnvrs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0d0b14" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:site_name" content="DWNVRS" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <script is:inline>
+      (function () {
+        try {
+          var valid = {
+            dwnvrs: { scheme: 'dark', color: '#0d0b14' },
+            'dawn-light': { scheme: 'light', color: '#ffffff' },
+            'tokyo-night': { scheme: 'dark', color: '#1a1b26' },
+            gruvbox: { scheme: 'dark', color: '#282828' },
+            catppuccin: { scheme: 'dark', color: '#1e1e2e' },
+            dracula: { scheme: 'dark', color: '#222430' },
+          };
+          var savedTheme = localStorage.getItem('dwnvrs.theme');
+          var theme = savedTheme && valid[savedTheme] ? savedTheme : 'dwnvrs';
+          var root = document.documentElement;
+          root.className = root.className.replace(/\btheme-[a-z-]+\b/g, '').trim();
+          root.classList.add('theme-' + theme);
+          var metaScheme = document.querySelector('meta[name="color-scheme"]');
+          if (metaScheme) metaScheme.setAttribute('content', valid[theme].scheme);
+          var metaColor = document.querySelector('meta[name="theme-color"]');
+          if (metaColor) metaColor.setAttribute('content', valid[theme].color);
+          if (localStorage.getItem('dwnvrs.crt') === '1') {
+            root.classList.add('crt-enabled');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="tmux-viewport">
+      <a href="#main-content" class="skip-link">Langsung ke konten</a>
+
+      <main id="main-content" class="tmux-panes" data-tmux-panes aria-label="DWNVRS terminal workspace">
+        <section class="tmux-pane tmux-pane--active" data-pane="0" aria-label="Pane 0">
+          <div class="tmux-pane-content">
+            <slot />
+          </div>
+        </section>
+      </main>
+
+      <div id="tmux-hints" class="tmux-hints" role="region" aria-label="Shortcut prefix Ctrl+B" hidden>
+        <span class="tmux-hints-title">[PREFIX Ctrl+B aktif]</span>
+        {TMUX_WINDOWS.map((win) => (
+          <a href={win.path} class="tmux-vkey">{win.index}:{win.label.toLowerCase()}</a>
+        ))}
+        <button type="button" class="tmux-vkey" data-hint-action="vsplit">% split LR</button>
+        <button type="button" class="tmux-vkey" data-hint-action="hsplit">" split TB</button>
+        <button type="button" class="tmux-vkey" data-hint-action="focus">o fokus pane</button>
+        <button type="button" class="tmux-vkey" data-hint-action="zoom">z zoom</button>
+        <button type="button" class="tmux-vkey" data-hint-action="close">x tutup pane</button>
+        <button type="button" class="tmux-vkey" data-hint-action="theme">t tema</button>
+        <button type="button" class="tmux-vkey" data-hint-action="palette">: palette</button>
+        <button type="button" class="tmux-vkey" data-hint-action="help">? panduan</button>
+        <button type="button" class="tmux-vkey" data-hint-action="cancel">Esc batal</button>
+      </div>
+
+      <nav aria-label="Tmux window bar" class="tmux-status-bar">
+        <div class="tmux-status-left">
+          <span class="tmux-session-badge">[dwnvrs]</span>
+          <div class="tmux-windows">
+            {TMUX_WINDOWS.map((win) => {
+              const isActive = win.index === activeWindow;
+              return (
+                <a
+                  href={win.path}
+                  aria-current={isActive ? 'page' : undefined}
+                  class={`tmux-win-tab${isActive ? ' tmux-win-tab--active' : ''}`}
+                >
+                  {win.key}
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        <span role="status" aria-live="polite" class="tmux-notice" data-tmux-notice></span>
+
+        <div class="tmux-status-keys">
+          <button
+            type="button"
+            class="tmux-vkey"
+            data-tmux-prefix
+            aria-pressed="false"
+            aria-label="Aktifkan prefix Ctrl+B"
+          >
+            [ ^B ]
+          </button>
+          <button type="button" class="tmux-vkey" data-tmux-palette aria-label="Buka command palette">
+            [:]
+          </button>
+          <button type="button" class="tmux-vkey" data-tmux-help aria-label="Daftar keybinding dan tema">
+            [?]
+          </button>
+        </div>
+
+        <div class="tmux-status-right">
+          <span data-tmux-theme-label>dwnvrs</span>
+          <span aria-hidden="true">·</span>
+          <span>astro · main</span>
+          <BrandMark class="tmux-status-mark" size={18} />
+        </div>
+      </nav>
+    </div>
+
+    <dialog id="tmux-palette" closedby="any" aria-labelledby="palette-title">
+      <div class="tmux-dialog-head">
+        <h1 id="palette-title" class="tmux-dialog-title">Command Palette (:)</h1>
+        <form method="dialog">
+          <button type="submit" class="tmux-vkey" aria-label="Tutup command palette">Tutup [Esc]</button>
+        </form>
+      </div>
+      <form class="palette-form" data-palette-form>
+        <div class="palette-input-row">
+          <label for="palette-input">cmd:</label>
+          <input
+            id="palette-input"
+            type="search"
+            placeholder="ketik :theme, :repos, :vsplit, :help..."
+            autocomplete="off"
+            autofocus
+          />
+          <button type="submit" class="tmux-vkey">Jalankan</button>
+        </div>
+      </form>
+      <p role="status" aria-live="polite" class="palette-output" data-palette-output></p>
+      <ul class="palette-list" role="listbox" aria-label="Daftar perintah tersedia" data-palette-list>
+        {COMMAND_CATALOG.map((item, idx) => (
+          <li>
+            <button
+              type="button"
+              class="palette-cmd-btn"
+              data-cmd={item.cmd}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+            >
+              <span class="palette-cmd-name">{item.cmd}</span>
+              <span class="palette-cmd-desc">{item.desc}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </dialog>
+
+    <dialog id="tmux-help" closedby="any" aria-labelledby="help-title">
+      <div class="tmux-dialog-head">
+        <h1 id="help-title" class="tmux-dialog-title">Keybinding &amp; Tema Tmux</h1>
+        <form method="dialog">
+          <button type="submit" class="tmux-vkey" autofocus aria-label="Tutup panduan shortcut">Tutup [Esc]</button>
+        </form>
+      </div>
+
+      <div class="tmux-dialog-section">
+        <h2 class="tmux-dialog-subtitle">Navigasi &amp; Split Pane</h2>
+        <ul class="tmux-keylist">
+          <li><kbd>Ctrl+B</kbd> lalu <kbd>0..5</kbd> <span>Pindah window</span></li>
+          <li><kbd>Ctrl+B</kbd> lalu <kbd>%</kbd> <span>Split kiri-kanan</span></li>
+          <li><kbd>Ctrl+B</kbd> lalu <kbd>"</kbd> <span>Split atas-bawah</span></li>
+          <li><kbd>Ctrl+B</kbd> lalu <kbd>o</kbd> <span>Ganti pane aktif</span></li>
+          <li><kbd>Ctrl+B</kbd> lalu <kbd>z</kbd> <span>Toggle zoom pane</span></li>
+          <li><kbd>Ctrl+B</kbd> lalu <kbd>x</kbd> <span>Tutup pane sekunder</span></li>
+          <li><kbd>:</kbd> <span>Buka command palette</span></li>
+          <li><kbd>?</kbd> <span>Buka panduan ini</span></li>
+        </ul>
+      </div>
+
+      <div class="tmux-dialog-section">
+        <h2 class="tmux-dialog-subtitle">Tema Terminal (6 Pilihan Teruji WCAG AA)</h2>
+        <div class="theme-grid" role="group" aria-label="Pilih tema warna terminal">
+          {TMUX_THEMES.map((t) => (
+            <button
+              type="button"
+              class="tmux-vkey"
+              data-theme-choice={t.id}
+              aria-pressed={t.id === 'dwnvrs' ? 'true' : 'false'}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="tmux-dialog-section">
+        <h2 class="tmux-dialog-subtitle">Efek Tampilan</h2>
+        <div>
+          <button type="button" class="tmux-vkey" data-crt-toggle aria-pressed="false">
+            CRT Scanlines: OFF
+          </button>
+        </div>
+      </div>
+
+      <div class="tmux-dialog-actions">
+        <form method="dialog">
+          <button type="submit" class="tmux-vkey">Selesai</button>
+        </form>
+      </div>
+    </dialog>
+
+    <script>
+      import '../scripts/tmux-shell';
+    </script>
+  </body>
+</html>

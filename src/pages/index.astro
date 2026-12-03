@@ -1,0 +1,133 @@
+---
+import TmuxShell from '../components/TmuxShell.astro';
+import { ORG_CONFIG, TMUX_WINDOWS } from '../data/org';
+import { getOrgMembers, getOrgOverview, getOrgRepos } from '../lib/github';
+
+const [overview, reposData, membersData] = await Promise.all([
+  getOrgOverview(),
+  getOrgRepos(),
+  getOrgMembers(),
+]);
+
+const motdStamp = new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+const subWindows = TMUX_WINDOWS.filter((w) => w.index > 0);
+const publicRepoCount = reposData.repos.length;
+const ecosystemCount = reposData.ecosystemRepos.length;
+---
+
+<TmuxShell
+  title="Home"
+  description="Portal organisasi GitHub DWNVRS (DAWNVERSE) bergaya workspace terminal tmux dengan info live GitHub, daftar member htop, katalog repositori, dan panduan kontribusi."
+  activeWindow={0}
+  canonicalPath="/"
+>
+  <section aria-labelledby="home-heading" class="home-grid">
+    <div class="home-copy">
+      <p class="tmux-prompt">guest@dwnvrs:~$ ssh hq@dwnvrs.org</p>
+
+      <pre aria-hidden="true" class="tmux-ascii">{`
+██████╗ ██╗    ██╗███╗   ██╗██╗   ██╗██████╗ ███████╗
+██╔══██╗██║    ██║████╗  ██║██║   ██║██╔══██╗██╔════╝
+██║  ██║██║ █╗ ██║██╔██╗ ██║██║   ██║██████╔╝███████╗
+██║  ██║██║███╗██║██║╚██╗██║╚██╗ ██╔╝██╔══██╗╚════██║
+██████╔╝╚███╔███╔╝██║ ╚████║ ╚████╔╝ ██║  ██║███████║
+╚═════╝  ╚══╝╚══╝ ╚═╝  ╚═══╝  ╚═══╝  ╚═╝  ╚═╝╚══════╝`}</pre>
+
+      <p class="home-motd tabular-nums">
+        Last login: {motdStamp} on pts/0 from dawnverse-hq (ssh-ed25519)
+      </p>
+
+      <h1 id="home-heading" class="home-heading">DAWNVERSE Open-Source Workspace</h1>
+      <p class="home-subtitle">Markas resmi organisasi GitHub {ORG_CONFIG.name} ({ORG_CONFIG.fullName})</p>
+
+      <p class="home-intro">
+        Selamat datang di ruang kerja terminal {ORG_CONFIG.name}. Kami membangun aplikasi web full-stack, sistem
+        desain aksesibel, dan perkakas pengembang yang cepat dengan Astro, TypeScript, dan workflow AI-assisted dari Indonesia.
+      </p>
+
+      <ul class="tmux-nav-list">
+        {subWindows.map((win) => (
+          <li>
+            <a href={win.path} class="home-menu-item">
+              <span class="home-menu-key">{win.key}</span>
+              <span class="home-menu-desc">- {win.summary}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <p class="tmux-muted">
+        Pintasan: <kbd>Ctrl+B</kbd> lalu <kbd>0..5</kbd> pindah window, <kbd>Ctrl+B</kbd> lalu <kbd>%</kbd> split
+        layar, <kbd>:</kbd> command palette, <kbd>?</kbd> tema dan panduan.
+      </p>
+
+      <div class="home-status-box" role="region" aria-label="Status organisasi DWNVRS">
+        <p class="home-status-title">┌─ dwnvrs status</p>
+        <dl class="home-status-grid">
+          <div>
+            <dt>org</dt>
+            <dd>
+              <a href={overview.htmlUrl} target="_blank" rel="noopener noreferrer">
+                github.com/{overview.login}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>web</dt>
+            <dd>
+              <a href={overview.blog} target="_blank" rel="noopener noreferrer">
+                dawnverse.my.id
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>stack</dt>
+            <dd>{ORG_CONFIG.stackSummary}</dd>
+          </div>
+          <div>
+            <dt>repos</dt>
+            <dd class="tabular-nums">
+              {publicRepoCount} publik ({ecosystemCount} ekosistem) [{reposData.source}]
+            </dd>
+          </div>
+          <div>
+            <dt>member</dt>
+            <dd class="tabular-nums">{membersData.members.length} maintainer aktif</dd>
+          </div>
+          <div>
+            <dt>lokasi</dt>
+            <dd>{overview.location}</dd>
+          </div>
+          <div class="home-status-wide">
+            <dt>status</dt>
+            <dd><span class="tmux-ok">[ OK ]</span> siap menerima PR, issue, dan kolaborasi terbuka</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="home-prompt-row">
+        <button
+          type="button"
+          class="home-prompt-btn"
+          data-tmux-palette
+          aria-label="Buka command palette dari prompt terminal"
+        >
+          guest@dwnvrs:~$ <span class="tmux-cursor" aria-hidden="true">▮</span>
+        </button>
+        <button type="button" class="tmux-vkey" data-tmux-help>Pilih tema (6)</button>
+      </div>
+    </div>
+
+    <div class="home-art" aria-hidden="true">
+      <img
+        src="/media/dwnvrs-mascot.webp"
+        alt=""
+        width="830"
+        height="1200"
+        decoding="async"
+        fetchpriority="high"
+        class="home-mascot-img"
+      />
+    </div>
+  </section>
+</TmuxShell>
