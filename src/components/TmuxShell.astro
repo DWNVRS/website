@@ -24,6 +24,10 @@ const envSiteUrl =
 const siteBase = (envSiteUrl || Astro.site?.toString() || 'https://dwnvrsorg.vercel.app').replace(/\/$/, '');
 const canonicalUrl = `${siteBase}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
 const fullTitle = `${title} - ${ORG_CONFIG.name}`;
+
+if (!Astro.response.headers.has('Cache-Control') && (Astro.response.status ?? 200) < 400) {
+  Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=600');
+}
 ---
 
 <!doctype html>

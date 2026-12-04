@@ -45,6 +45,13 @@ export interface CommunityDocResult {
   fetchedAt: string;
 }
 
+export interface GitHubRateLimitInfo {
+  authenticated: boolean;
+  limit: number | null;
+  remaining: number | null;
+  resetAt: string | null;
+}
+
 interface CacheEntry<T> {
   value: T;
   expiresAt: number;
@@ -52,12 +59,18 @@ interface CacheEntry<T> {
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const cacheStore = new Map<string, CacheEntry<unknown>>();
+let lastRateLimit: Omit<GitHubRateLimitInfo, 'authenticated'> = {
+  limit: null,
+  remaining: null,
+  resetAt: null,
+};
 
 function getEnvVar(key: string): string | undefined {
-  const metaVal = (import.meta.env as Record<string, string | undefined>)[key];
+  const metaVal = (import.meta.env as Record<string, string | undefined>)[key]?.trim();
   if (metaVal) return metaVal;
   const globalProc = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process;
-  return globalProc?.env?.[key];
+  const procVal = globalProc?.env?.[key]?.trim();
+  return procVal || undefined;
 }
 
 function getOrgName(): string {
@@ -68,6 +81,7 @@ function getHeaders(): Record<string, string> {
   const headers: Record<string, string> = {
     Accept: 'application/vnd.github+json',
     'User-Agent': 'dwnvrs-org-terminal/1.0',
+    'X-GitHub-Api-Version': '2022-11-28',
   };
   const token = getEnvVar('GITHUB_TOKEN');
   if (token) {
@@ -76,11 +90,37 @@ function getHeaders(): Record<string, string> {
   return headers;
 }
 
+function updateRateLimitFromHeaders(headers: Headers): void {
+  const rawLimit = headers.get('x-ratelimit-limit');
+  const rawRemaining = headers.get('x-ratelimit-remaining');
+  const rawReset = headers.get('x-ratelimit-reset');
+
+  const limit = rawLimit !== null ? Number(rawLimit) : Number.NaN;
+  const remaining = rawRemaining !== null ? Number(rawRemaining) : Number.NaN;
+  const resetSec = rawReset !== null ? Number(rawReset) : Number.NaN;
+
+  if (Number.isFinite(limit) || Number.isFinite(remaining) || Number.isFinite(resetSec)) {
+    lastRateLimit = {
+      limit: Number.isFinite(limit) ? limit : lastRateLimit.limit,
+      remaining: Number.isFinite(remaining) ? remaining : lastRateLimit.remaining,
+      resetAt: Number.isFinite(resetSec) ? new Date(resetSec * 1000).toISOString() : lastRateLimit.resetAt,
+    };
+  }
+}
+
+export function getGitHubRateLimitInfo(): GitHubRateLimitInfo {
+  return {
+    authenticated: Boolean(getEnvVar('GITHUB_TOKEN')),
+    ...lastRateLimit,
+  };
+}
+
 async function fetchJson<T>(url: string): Promise<T> {
   const res = await fetch(url, {
     headers: getHeaders(),
     signal: AbortSignal.timeout(5000),
   });
+  updateRateLimitFromHeaders(res.headers);
   if (!res.ok) {
     throw new Error(`GitHub API ${res.status}: ${res.statusText}`);
   }

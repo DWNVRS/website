@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getOrgMembers, getOrgOverview, getOrgRepos } from '../../lib/github';
+import { getGitHubRateLimitInfo, getOrgMembers, getOrgOverview, getOrgRepos } from '../../lib/github';
 
 export const GET: APIRoute = async ({ url }) => {
   const bypassCache = url.searchParams.get('fresh') === '1';
@@ -18,13 +18,14 @@ export const GET: APIRoute = async ({ url }) => {
       members: membersData.members,
       source: reposData.source,
       fetchedAt: reposData.fetchedAt,
+      rateLimit: getGitHubRateLimitInfo(),
       error: reposData.error,
     }),
     {
       status: 200,
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': bypassCache ? 'no-store' : 'public, max-age=60',
+        'Cache-Control': bypassCache ? 'no-store' : 'public, max-age=60, s-maxage=300, stale-while-revalidate=600',
       },
     },
   );
